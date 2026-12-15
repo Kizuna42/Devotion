@@ -3,680 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#176c69">
-  <meta name="description" content="M28 Bible passage list based daily devotion reading schedule.">
+  <meta name="theme-color" content="#f9f7ef">
+  <meta name="description" content="M28の聖書通読表。70日分のテーマと聖書箇所を確認し、読んだ日をこのブラウザに記録できます。">
   <meta property="og:title" content="Devotion 70">
-  <meta property="og:description" content="毎日1行ずつ進める聖書通読スケジュール">
+  <meta property="og:description" content="70日分の聖書通読表と読書の記録">
   <meta property="og:image" content="https://kizuna42.github.io/Devotion/assets/schedule-poster.png">
   <title>Devotion 70</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23176c69'/%3E%3Cpath d='M20 15h20a8 8 0 0 1 8 8v26H24a8 8 0 0 1-8-8V19a4 4 0 0 1 4-4Z' fill='%23fffdf8'/%3E%3Cpath d='M25 25h14M25 33h14M25 41h10' stroke='%23172426' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f8f3e8;
-      --paper-ink: #e7dcc9;
-      --surface: #fffdf7;
-      --surface-soft: #edf7f2;
-      --ink: #132225;
-      --muted: #657275;
-      --line: #d9ded5;
-      --teal: #126b68;
-      --teal-dark: #0b4e4b;
-      --teal-soft: #dcefeb;
-      --gold: #e8c865;
-      --amber: #8b6a31;
-      --sage: #a6cf79;
-      --aqua: #7dc7bf;
-      --plum: #d49ac0;
-      --coral: #c95d43;
-      --blue: #4c6daa;
-      --shadow: 0 18px 42px rgba(37, 45, 39, 0.12);
-      --radius: 8px;
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Hiragino Sans", serif;
-      font-feature-settings: "palt";
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      background: var(--paper);
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-width: 320px;
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 50% -18%, rgba(232, 200, 101, 0.2), transparent 36%),
-        linear-gradient(90deg, rgba(18, 107, 104, 0.055) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(139, 106, 49, 0.06) 1px, transparent 1px),
-        var(--paper);
-      background-size: auto, 30px 30px, 30px 30px;
-      letter-spacing: 0;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-      font: inherit;
-    }
-
-    .app-shell {
-      width: min(100%, 720px);
-      margin: 0 auto;
-      padding: max(12px, env(safe-area-inset-top)) 14px max(30px, env(safe-area-inset-bottom));
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      margin: -1px -14px 10px;
-      padding: max(10px, env(safe-area-inset-top)) 14px 9px;
-      background: rgba(248, 243, 232, 0.9);
-      border-bottom: 1px solid rgba(18, 107, 104, 0.16);
-      backdrop-filter: blur(20px);
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      display: inline-grid;
-      width: 32px;
-      height: 32px;
-      place-items: center;
-      color: white;
-      background: var(--teal);
-      border-radius: 50%;
-      font: 800 13px/1 "Avenir Next", "Hiragino Sans", sans-serif;
-      box-shadow: 0 7px 16px rgba(18, 107, 104, 0.22);
-    }
-
-    h1 {
-      margin: 0;
-      font-family: "Avenir Next", "Hiragino Sans", sans-serif;
-      font-size: clamp(25px, 7vw, 36px);
-      line-height: 1;
-      letter-spacing: 0;
-    }
-
-    .brand-tag {
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .top-progress {
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 3px 8px;
-      color: var(--teal-dark);
-      background: rgba(255, 253, 247, 0.72);
-      border: 1px solid rgba(18, 107, 104, 0.16);
-      border-radius: 999px;
-      font: 800 12px/1 "Avenir Next", "Hiragino Sans", sans-serif;
-    }
-
-    .poster-link {
-      flex: 0 0 auto;
-      min-height: 36px;
-      padding: 9px 10px;
-      color: var(--teal);
-      border: 1px solid rgba(18, 107, 104, 0.24);
-      border-radius: var(--radius);
-      background: rgba(255, 253, 247, 0.78);
-      font-size: 13px;
-      font-weight: 900;
-      text-decoration: none;
-    }
-
-    .summary {
-      display: grid;
-      gap: 14px;
-      margin: 0 0 12px;
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid #ded6c8;
-      border-left: 5px solid var(--teal);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .summary-head {
-      display: grid;
-      grid-template-columns: 1fr 72px;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .summary-kicker {
-      margin: 0 0 6px;
-      color: var(--amber);
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .summary-title {
-      margin: 0;
-      font-size: clamp(24px, 6.6vw, 34px);
-      line-height: 1.14;
-      text-wrap: balance;
-    }
-
-    .summary-passage {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.42;
-      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-    }
-
-    .progress-orb {
-      --progress: 0deg;
-      display: grid;
-      width: 72px;
-      height: 72px;
-      place-items: center;
-      color: var(--teal-dark);
-      background:
-        radial-gradient(circle at center, var(--surface) 0 58%, transparent 59%),
-        conic-gradient(var(--teal) var(--progress), #e7ece4 0);
-      border-radius: 50%;
-      box-shadow: inset 0 0 0 1px rgba(18, 107, 104, 0.12);
-    }
-
-    .progress-orb strong,
-    .progress-orb span {
-      grid-area: 1 / 1;
-      font-family: "Avenir Next", "Hiragino Sans", sans-serif;
-    }
-
-    .progress-orb strong {
-      transform: translateY(-5px);
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .progress-orb span {
-      transform: translateY(14px);
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 900;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .stat {
-      min-width: 0;
-      padding: 10px 9px 9px;
-      border: 1px solid #e5dccd;
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, #fffaf0, #f7efe2);
-    }
-
-    .stat span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .stat strong {
-      display: block;
-      margin-top: 3px;
-      font-size: 18px;
-      line-height: 1;
-      white-space: nowrap;
-      font-family: "Avenir Next", "Hiragino Sans", sans-serif;
-    }
-
-    .progress-track {
-      overflow: hidden;
-      height: 10px;
-      background: #e5ebe5;
-      border-radius: 999px;
-    }
-
-    .progress-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--teal), var(--gold));
-      border-radius: inherit;
-      transition: width 220ms ease;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr 44px;
-      gap: 8px;
-    }
-
-    .action-button {
-      min-height: 42px;
-      padding: 10px 9px;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid #d7ded1;
-      border-radius: var(--radius);
-      font: 900 14px/1 "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-      box-shadow: 0 5px 12px rgba(37, 45, 39, 0.06);
-    }
-
-    .action-button.primary {
-      color: white;
-      background: var(--teal);
-      border-color: var(--teal);
-    }
-
-    .action-button:active,
-    .toggle-button:active,
-    .poster-link:active {
-      transform: translateY(1px);
-    }
-
-    .timeline {
-      display: grid;
-      gap: 9px;
-      padding-bottom: 36px;
-    }
-
-    .reading-card {
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 54px 1fr;
-      gap: 10px;
-      padding: 13px 12px 13px 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 7px 18px rgba(38, 50, 43, 0.055);
-    }
-
-    .reading-card::before {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 5px;
-      background: transparent;
-      content: "";
-    }
-
-    .reading-card.weekend-sat::before {
-      background: var(--blue);
-    }
-
-    .reading-card.weekend-sun::before {
-      background: var(--coral);
-    }
-
-    .reading-card.is-complete {
-      background: #edf8f2;
-      border-color: #90cdb6;
-    }
-
-    .reading-card.is-calendar-today {
-      outline: 2px solid rgba(18, 107, 104, 0.42);
-      outline-offset: 2px;
-    }
-
-    .reading-card.is-next {
-      border-color: rgba(139, 106, 49, 0.42);
-      box-shadow: 0 12px 28px rgba(139, 106, 49, 0.12);
-    }
-
-    .day-box {
-      min-width: 0;
-      padding-top: 3px;
-      text-align: left;
-    }
-
-    .day-number {
-      display: block;
-      font: 900 28px/1 "Avenir Next", "Hiragino Sans", sans-serif;
-    }
-
-    .date-short {
-      display: block;
-      margin-top: 6px;
-      font: 900 20px/1 "Avenir Next", "Hiragino Sans", sans-serif;
-      line-height: 1;
-    }
-
-    .weekday {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .card-body {
-      min-width: 0;
-    }
-
-    .meta-row {
-      position: relative;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 6px;
-      min-height: 28px;
-      margin-bottom: 8px;
-    }
-
-    .pill {
-      display: inline-flex;
-      min-height: 27px;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1;
-      white-space: nowrap;
-      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-    }
-
-    .status-pill {
-      color: #405052;
-      background: #dce2de;
-    }
-
-    .reading-card.is-complete .status-pill {
-      color: white;
-      background: var(--teal);
-    }
-
-    .today-pill,
-    .next-pill {
-      color: white;
-      background: var(--amber);
-    }
-
-    .section-s1 {
-      background: var(--gold);
-    }
-
-    .section-s2 {
-      background: var(--sage);
-    }
-
-    .section-follow {
-      background: var(--aqua);
-    }
-
-    .section-grow {
-      background: var(--plum);
-    }
-
-    .reading-title {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.38;
-      letter-spacing: 0;
-      text-wrap: balance;
-    }
-
-    .passage {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin: 7px 0 0;
-      color: #39484b;
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.42;
-      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-    }
-
-    .passage span {
-      flex: 0 0 auto;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .toggle-button {
-      display: inline-grid;
-      flex: 0 0 auto;
-      width: 34px;
-      height: 34px;
-      margin-left: auto;
-      place-items: center;
-      color: var(--teal);
-      background: #fffaf0;
-      border: 1px solid rgba(18, 107, 104, 0.24);
-      border-radius: 50%;
-      font: 900 18px/1 "Avenir Next", "Hiragino Sans", sans-serif;
-    }
-
-    .reading-card.is-complete .toggle-button {
-      color: white;
-      background: var(--teal);
-      border-color: var(--teal);
-    }
-
-    .poster-drawer {
-      margin: 0 0 12px;
-      padding: 0;
-      background: #fffaf0;
-      border: 1px solid #e2d7c2;
-      border-radius: var(--radius);
-    }
-
-    .poster-drawer summary {
-      min-height: 44px;
-      padding: 12px 13px;
-      color: var(--amber);
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 900;
-      list-style: none;
-    }
-
-    .poster-drawer summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .poster-drawer summary::after {
-      float: right;
-      color: var(--teal);
-      content: "+";
-      font: 900 18px/1 "Avenir Next", sans-serif;
-    }
-
-    .poster-drawer[open] summary::after {
-      content: "-";
-    }
-
-    .poster-drawer-inner {
-      padding: 0 11px 11px;
-    }
-
-    .poster-drawer img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 300px;
-      object-fit: cover;
-      object-position: top;
-      border: 1px solid #d8d1c5;
-      border-radius: var(--radius);
-    }
-
-    .poster-drawer a {
-      display: inline-flex;
-      min-height: 38px;
-      align-items: center;
-      margin-top: 9px;
-      padding: 9px 11px;
-      color: white;
-      background: #8a6c38;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 900;
-      text-decoration: none;
-    }
-
-    @media (min-width: 680px) {
-      .app-shell {
-        padding-inline: 22px;
-      }
-
-      .topbar {
-        margin-inline: -22px;
-        padding-inline: 22px;
-      }
-
-      .timeline {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .reading-card {
-        min-height: 156px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .brand-tag,
-      .top-progress {
-        display: none;
-      }
-
-      .poster-link {
-        padding-inline: 8px;
-      }
-
-      .summary {
-        padding-inline: 13px;
-      }
-
-      .summary-head {
-        grid-template-columns: 1fr 64px;
-      }
-
-      .progress-orb {
-        width: 64px;
-        height: 64px;
-      }
-
-      .reading-card {
-        grid-template-columns: 50px 1fr;
-        padding-inline: 12px 10px;
-      }
-
-      .pill {
-        padding-inline: 8px;
-      }
-
-      .meta-row {
-        flex-wrap: wrap;
-        padding-right: 40px;
-      }
-
-      .toggle-button {
-        position: absolute;
-        top: 0;
-        right: 0;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand-row">
-        <div class="brand" aria-label="Devotion 70">
-          <span class="brand-mark">70</span>
-          <h1>Devotion</h1>
-          <small class="brand-tag">M28</small>
-          <span class="top-progress" id="top-progress">0/70</span>
-        </div>
-        <a class="poster-link" href="assets/schedule-poster.png">ポスター版</a>
+<body id="top">
+  <a href="#schedule" class="skip">通読表に移動</a>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <h1>
+        <a href="#top" aria-label="Devotion 70　ページの先頭へ">
+          <svg viewBox="0 0 42 38" width="38" height="34" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none">
+              <path d="M21 34Q14 29 2 29V10Q13 10 21 15Q29 10 40 10V29Q28 29 21 34V15"/>
+              <path d="M7 16l9 2m-9 3 9 2m9-5 9-2m-9 7 9-2"/>
+            </g>
+            <path d="M21 0l1.6 4.4L27 6l-4.4 1.6L21 12l-1.6-4.4L15 6l4.4-1.6Z" fill="#a56921"/>
+          </svg>
+          Devotion<span>70</span>
+        </a>
+      </h1>
+      <a class="poster" href="assets/schedule-poster.png">ポスター版
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+    </div>
+  </header>
+  <noscript>通読を記録するには JavaScript を有効にしてください。ポスター版はそのまま開けます。</noscript>
+  <div class="feedback" id="feedback" hidden>
+    <div class="wrap">
+      <div class="notice" id="notice" hidden>
+        <span id="notice-text"></span>
+        <button id="undo-button" hidden>元に戻す</button>
       </div>
-    </header>
-
-    <main>
-      <section class="summary" aria-labelledby="summary-title">
-        <div class="summary-head">
-          <div>
-            <p class="summary-kicker" id="summary-kicker">次に読む箇所</p>
-            <h2 class="summary-title" id="summary-title">読み込み中</h2>
-            <p class="summary-passage" id="summary-passage"></p>
-          </div>
-          <div class="progress-orb" id="progress-orb" aria-hidden="true">
-            <strong id="progress-percent">0%</strong>
-            <span>進捗</span>
-          </div>
-        </div>
-        <div class="summary-grid" aria-label="進捗">
-          <div class="stat">
-            <span>完了</span>
-            <strong id="completed-count">0 / 70</strong>
-          </div>
-          <div class="stat">
-            <span>残り</span>
-            <strong id="remaining-count">70日</strong>
-          </div>
-          <div class="stat">
-            <span>完了予定</span>
-            <strong>7/4</strong>
-          </div>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-        <div class="actions">
-          <button class="action-button primary" type="button" id="next-button">次へ</button>
-          <button class="action-button" type="button" id="today-button">今日へ</button>
-          <button class="action-button" type="button" id="reset-button" aria-label="リセット">↺</button>
-        </div>
-      </section>
-
-      <details class="poster-drawer">
-        <summary>ポスター版を開く</summary>
-        <div class="poster-drawer-inner">
-          <img src="assets/schedule-poster.png" loading="lazy" decoding="async" alt="毎日聖書通読スケジュールのポスター版">
-          <a href="assets/schedule-poster.png">画像を開く</a>
-        </div>
-      </details>
-
-      <section class="timeline" id="timeline" aria-label="聖書通読スケジュール"></section>
-    </main>
+      <div class="notice warning" id="warning" hidden>
+        <span id="storage-warning" role="alert"></span>
+        <button id="retry-button" hidden>再保存</button>
+      </div>
+    </div>
   </div>
+  <div class="sr" role="status" id="status"></div>
+  <main class="wrap">
+    <section class="feature" id="feature" aria-labelledby="summary-title">
+      <div class="landscape">
+        <img src="assets/dawn.svg" alt="" width="760" height="286">
+        <div class="bookmark"><span>DAY</span><strong id="day-number"></strong></div>
+      </div>
+      <div class="reading">
+        <p id="summary-kicker"></p>
+        <h2 id="summary-title" tabindex="-1"></h2>
+        <p id="summary-passage"></p>
+        <p id="summary-meta"></p>
+        <div class="actions">
+          <button id="mark-button" class="primary">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 10l4 4 10-10"/></svg>
+            読んだ
+          </button>
+          <button id="next-button">未読の先頭へ <span aria-hidden="true">↓</span></button>
+          <button id="review-button" class="primary" hidden>通読表を見返す</button>
+        </div>
+      </div>
+      <div class="progress">
+        <p>通読の進み具合</p>
+        <strong><span id="completed-count">0 / 70</span> 日</strong>
+        <span id="progress-percent">0%</span>
+        <progress id="progress" value="0" max="70" aria-label="読んだ日数"></progress>
+      </div>
+    </section>
 
+    <section id="schedule" aria-labelledby="list-title">
+      <div class="section-head">
+        <h2 id="list-title" tabindex="-1">通読表</h2>
+        <span id="schedule-period"></span>
+        <button id="today-button" hidden>今日へ</button>
+      </div>
+      <div class="filters">
+        <div role="group" aria-label="読んだかどうかで絞り込む">
+          <button id="filter-all" aria-pressed="true">すべて</button>
+          <button id="filter-unread" aria-pressed="false">未読</button>
+          <button id="filter-done" aria-pressed="false">既読</button>
+        </div>
+        <select id="section-filter" aria-label="シリーズで絞り込む">
+          <option value="">全シリーズ</option>
+          <option>神を発見 S1</option>
+          <option>神を発見 S2</option>
+          <option>従う</option>
+          <option>成熟</option>
+        </select>
+      </div>
+      <div id="timeline"></div>
+      <div id="empty" hidden>
+        <p>条件に合う箇所がありません。</p>
+        <button id="clear-button">すべて表示</button>
+      </div>
+      <div class="list-end">
+        <a href="#feature" id="return-link">↑ 読む箇所に戻る</a>
+        <button id="reset-button">記録をリセット</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>M28 Bible passage list</span>
+    <p>記録はこのブラウザに保存されます。</p>
+  </footer>
   <script>
     const STORAGE_KEY = "devotionBibleSchedule:v2:completed";
-    const DEFAULT_COMPLETED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-    const SECTION_CLASS = {
-      "神を発見 S1": "section-s1",
-      "神を発見 S2": "section-s2",
-      "従う": "section-follow",
-      "成熟": "section-grow"
-    };
     const READINGS = [
       { day: 1, date: "2026-04-26", weekday: "日", section: "神を発見 S1", title: "神がすべてのものを創造する", passage: "創世記 1:1-25" },
       { day: 2, date: "2026-04-27", weekday: "月", section: "神を発見 S1", title: "神が人を創造する", passage: "創世記 2:4-24" },
@@ -750,165 +185,247 @@
       { day: 70, date: "2026-07-04", weekday: "土", section: "成熟", title: "弟子は生きる知恵をもたらす神の御言葉を喜ぶ", passage: "詩篇 1篇" }
     ];
 
-    const timeline = document.querySelector("#timeline");
-    const summaryKicker = document.querySelector("#summary-kicker");
-    const summaryTitle = document.querySelector("#summary-title");
-    const summaryPassage = document.querySelector("#summary-passage");
-    const completedCount = document.querySelector("#completed-count");
-    const remainingCount = document.querySelector("#remaining-count");
-    const topProgress = document.querySelector("#top-progress");
-    const progressFill = document.querySelector("#progress-fill");
-    const progressOrb = document.querySelector("#progress-orb");
-    const progressPercent = document.querySelector("#progress-percent");
-    const nextButton = document.querySelector("#next-button");
-    const todayButton = document.querySelector("#today-button");
-    const resetButton = document.querySelector("#reset-button");
+    const byId = id => document.getElementById(id);
+    const validDays = new Set(READINGS.map(reading => reading.day));
+    let storedValue;
+    let canSave = true;
+    let previous = null;
+    let filter = "all";
+    let featured;
+    let completed = loadCompleted();
 
-    function localTodayIso() {
-      const now = new Date();
-      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
-      return local.toISOString().slice(0, 10);
-    }
-
-    const VALID_DAYS = new Set(READINGS.map((reading) => reading.day));
-
-    function readStorage() {
-      try {
-        return localStorage.getItem(STORAGE_KEY);
-      } catch {
-        return null;
-      }
-    }
-
-    function writeStorage(values) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
-      } catch {
-        // Storage may be unavailable (e.g. private browsing); keep progress in memory only.
-      }
+    function warn(message, retry = false) {
+      byId("storage-warning").textContent = message;
+      byId("retry-button").hidden = !retry;
+      byId("warning").hidden = !message;
+      byId("feedback").hidden = !message && !previous;
     }
 
     function loadCompleted() {
-      const raw = readStorage();
-      if (!raw) {
-        writeStorage(DEFAULT_COMPLETED);
-        return new Set(DEFAULT_COMPLETED);
-      }
       try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new TypeError("invalid progress data");
-        return new Set(parsed.filter((value) => VALID_DAYS.has(value)));
+        storedValue = localStorage.getItem(STORAGE_KEY);
       } catch {
-        writeStorage(DEFAULT_COMPLETED);
-        return new Set(DEFAULT_COMPLETED);
+        canSave = false;
+        warn("記録を読み込めません。変更はこの画面だけに残ります。");
+        return new Set();
+      }
+      if (storedValue === null) return new Set();
+      try {
+        const values = JSON.parse(storedValue);
+        if (Array.isArray(values)) return new Set(values.filter(day => validDays.has(day)));
+      } catch {
+        // Keep unreadable data intact, including after the next edit.
+      }
+      canSave = false;
+      warn("以前の記録を読み取れません。上書きせず、この画面だけで記録します。");
+      return new Set();
+    }
+
+    function saveCompleted() {
+      if (!canSave) return;
+      try {
+        if (localStorage.getItem(STORAGE_KEY) !== storedValue) {
+          canSave = false;
+          warn("別の画面で記録が変わりました。この画面の変更は保存されません。再読み込みで保存済みの記録を表示できます。");
+          return;
+        }
+        const value = JSON.stringify([...completed].sort((a, b) => a - b));
+        localStorage.setItem(STORAGE_KEY, value);
+        storedValue = value;
+        warn("");
+      } catch {
+        warn("保存できませんでした。変更はこの画面だけに残っています。", true);
       }
     }
 
-    function saveCompleted(completed) {
-      writeStorage([...completed].sort((a, b) => a - b));
-    }
-
-    let completed = loadCompleted();
-    const todayIso = localTodayIso();
-
-    function sectionClass(section) {
-      return SECTION_CLASS[section] || "section-grow";
+    function localDate() {
+      const now = new Date();
+      return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     }
 
     function shortDate(date) {
-      const [, month, day] = date.split("-");
-      return `${Number(month)}/${Number(day)}`;
+      const [, month, day] = date.split("-").map(Number);
+      return month + "/" + day;
     }
 
-    function renderCards() {
-      const nextReading = READINGS.find((reading) => !completed.has(reading.day));
-      timeline.innerHTML = READINGS.map((reading) => {
-        const isComplete = completed.has(reading.day);
-        const isToday = reading.date === todayIso;
-        const isNext = nextReading && reading.day === nextReading.day;
-        const weekendClass = reading.weekday === "土" ? "weekend-sat" : reading.weekday === "日" ? "weekend-sun" : "";
-        return `
-          <article class="reading-card ${weekendClass} ${isComplete ? "is-complete" : ""} ${isToday ? "is-calendar-today" : ""} ${isNext ? "is-next" : ""}" id="day-${reading.day}" data-day="${reading.day}">
-            <div class="day-box">
-              <span class="day-number">${String(reading.day).padStart(2, "0")}</span>
-              <time class="date-short" datetime="${reading.date}">${shortDate(reading.date)}</time>
-              <span class="weekday">(${reading.weekday})</span>
-            </div>
-            <div class="card-body">
-              <div class="meta-row">
-                <span class="pill status-pill">${isComplete ? "完了" : "予定"}</span>
-                ${isToday ? '<span class="pill today-pill">今日</span>' : ""}
-                ${isNext && !isToday ? '<span class="pill next-pill">次</span>' : ""}
-                <span class="pill ${sectionClass(reading.section)}">${reading.section}</span>
-                <button class="toggle-button" type="button" aria-label="${isComplete ? `${reading.day}日目を未完了に戻す` : `${reading.day}日目を完了にする`}" aria-pressed="${isComplete}" data-toggle="${reading.day}" title="${isComplete ? "未完了に戻す" : "完了にする"}">
-                  ${isComplete ? "✓" : "○"}
-                </button>
-              </div>
-              <h2 class="reading-title">${reading.title}</h2>
-              <p class="passage"><span>聖書箇所</span>${reading.passage}</p>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+    const number = day => String(day).padStart(2, "0");
+    byId("schedule-period").textContent =
+      READINGS[0].date.slice(0, 4) + "年 " + shortDate(READINGS[0].date) + " – " + shortDate(READINGS.at(-1).date);
 
-    function updateSummary() {
+    function renderFeature(today, next) {
+      featured = today && !completed.has(today.day) ? today : next;
       const done = completed.size;
-      const remaining = READINGS.length - done;
-      const percent = Math.round((done / READINGS.length) * 100);
-      const nextReading = READINGS.find((reading) => !completed.has(reading.day)) || READINGS[READINGS.length - 1];
-      const calendarReading = READINGS.find((reading) => reading.date === todayIso);
-      const featured = calendarReading && !completed.has(calendarReading.day) ? calendarReading : nextReading;
-
-      summaryKicker.textContent = completed.has(featured.day) ? "完了" : featured.date === todayIso ? "今日の箇所" : "次に読む箇所";
-      summaryTitle.textContent = featured.title;
-      summaryPassage.textContent = `${shortDate(featured.date)}（${featured.weekday}） ${featured.passage}`;
-      completedCount.textContent = `${done} / ${READINGS.length}`;
-      remainingCount.textContent = `${remaining}日`;
-      topProgress.textContent = `${done}/${READINGS.length}`;
-      progressFill.style.width = `${percent}%`;
-      progressOrb.style.setProperty("--progress", `${percent * 3.6}deg`);
-      progressPercent.textContent = `${percent}%`;
-      nextButton.dataset.target = `day-${nextReading.day}`;
-      todayButton.dataset.target = calendarReading ? `day-${calendarReading.day}` : `day-${nextReading.day}`;
+      byId("completed-count").textContent = done + " / " + READINGS.length;
+      byId("progress-percent").textContent = Math.round(done / READINGS.length * 100) + "%";
+      byId("progress").value = done;
+      byId("reset-button").disabled = !done;
+      byId("mark-button").hidden = !featured;
+      byId("next-button").hidden = !next;
+      byId("next-button").dataset.target = next ? "day-" + next.day : "";
+      byId("today-button").hidden = !today;
+      byId("today-button").dataset.target = today ? "day-" + today.day : "";
+      byId("review-button").hidden = !!next;
+      if (!featured) {
+        byId("day-number").textContent = "70";
+        byId("summary-kicker").textContent = "通読完了";
+        byId("summary-title").textContent = "70日分、読み終えました";
+        byId("summary-passage").textContent = "";
+        byId("summary-meta").textContent = "通読表から、いつでも読み返せます。";
+        return;
+      }
+      byId("day-number").textContent = number(featured.day);
+      byId("summary-kicker").textContent = featured === today ? "今日の箇所" : "次に読む箇所";
+      byId("summary-title").textContent = featured.title;
+      byId("summary-passage").textContent = featured.passage;
+      byId("summary-meta").textContent = shortDate(featured.date) + "（" + featured.weekday + "）　" + featured.section;
+      byId("mark-button").setAttribute("aria-label", featured.day + "日目を読んだ");
     }
 
-    function scrollToCard(id) {
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
+    function visibleReadings() {
+      const section = byId("section-filter").value;
+      return READINGS.filter(reading =>
+        (!section || reading.section === section) &&
+        (filter === "all" || completed.has(reading.day) === (filter === "done"))
+      );
+    }
+
+    function renderList(rows, today, next) {
+      let section = "";
+      // All markup below comes from the fixed schedule, never from storage.
+      byId("timeline").innerHTML = rows.map(reading => {
+        const { day, title, date, weekday, passage } = reading;
+        const done = completed.has(day);
+        const label = reading === today ? "今日" : reading === next ? "次に読む" : "";
+        const heading = reading.section !== section
+          ? '<h3>' + reading.section + '</h3>' : "";
+        section = reading.section;
+        return heading + `
+          <article id="day-${day}" class="row ${done ? "done" : ""}" tabindex="-1">
+            <div class="date">
+              <strong>${number(day)}</strong>
+              <time datetime="${date}">${shortDate(date)} ${weekday}</time>
+            </div>
+            <div class="entry">
+              <h4>${title}</h4>
+              <p>${passage}${label ? " <small>" + label + "</small>" : ""}</p>
+            </div>
+            <button id="check-${day}" data-toggle="${day}" aria-pressed="${done}"
+              aria-label="${day}日目「${title}」を読んだ">
+              <span aria-hidden="true">${done ? "✓" : ""}</span>
+            </button>
+          </article>`;
+      }).join("");
+      byId("empty").hidden = rows.length !== 0;
+      for (const name of ["all", "unread", "done"]) {
+        byId("filter-" + name).setAttribute("aria-pressed", name === filter);
       }
     }
 
-    function refresh() {
-      renderCards();
-      updateSummary();
+    function render() {
+      const iso = localDate();
+      const today = READINGS.find(reading => reading.date === iso);
+      const next = READINGS.find(reading => !completed.has(reading.day));
+      renderFeature(today, next);
+      const rows = visibleReadings();
+      renderList(rows, today, next);
+      return rows;
     }
 
-    timeline.addEventListener("click", (event) => {
+    function feedback(message) {
+      byId("notice-text").textContent = message;
+      byId("notice").hidden = !previous;
+      byId("undo-button").hidden = !previous;
+      byId("feedback").hidden = !previous && byId("warning").hidden;
+      byId("status").textContent = message + "　" +
+        (featured ? featured.day + "日目 " + featured.title : "通読完了");
+    }
+
+    function update(days, message, rowDay) {
+      previous = { days: completed, rowDay };
+      completed = days;
+      saveCompleted();
+      const rows = render();
+      feedback(message);
+      return rows;
+    }
+
+    function toggle(day, fromList = false) {
+      const days = new Set(completed);
+      if (days.has(day)) days.delete(day);
+      else days.add(day);
+      return update(days, day + "日目を" + (days.has(day) ? "既読にしました" : "未読に戻しました"), fromList ? day : null);
+    }
+
+    function jump(id) {
+      filter = "all";
+      byId("section-filter").value = "";
+      render();
+      const target = byId(id);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    }
+
+    byId("timeline").addEventListener("click", event => {
       const button = event.target.closest("[data-toggle]");
       if (!button) return;
       const day = Number(button.dataset.toggle);
-      if (completed.has(day)) {
-        completed.delete(day);
-      } else {
-        completed.add(day);
+      if (!validDays.has(day)) return;
+      const rows = toggle(day, true);
+      const nearby = rows.find(row => row.day >= day) || rows.at(-1);
+      byId(nearby ? "check-" + nearby.day : "clear-button").focus();
+    });
+
+    byId("mark-button").addEventListener("click", () => {
+      if (!featured) return;
+      toggle(featured.day);
+      if (!featured) byId("summary-title").focus();
+    });
+    byId("undo-button").addEventListener("click", () => {
+      if (!previous) return;
+      const { days, rowDay } = previous;
+      completed = days;
+      previous = null;
+      saveCompleted();
+      const rows = render();
+      feedback("直前の変更を取り消しました");
+      const restored = rows.some(row => row.day === rowDay);
+      byId(restored ? "check-" + rowDay : "summary-title").focus();
+    });
+    byId("retry-button").addEventListener("click", () => {
+      saveCompleted();
+      if (!byId("storage-warning").textContent) {
+        byId("status").textContent = "記録を保存しました";
+        byId("summary-title").focus();
       }
-      saveCompleted(completed);
-      refresh();
     });
-
-    nextButton.addEventListener("click", () => scrollToCard(nextButton.dataset.target));
-    todayButton.addEventListener("click", () => scrollToCard(todayButton.dataset.target));
-    resetButton.addEventListener("click", () => {
-      if (!window.confirm("進捗を初期状態に戻しますか？")) return;
-      completed = new Set(DEFAULT_COMPLETED);
-      saveCompleted(completed);
-      refresh();
-      scrollToCard(nextButton.dataset.target);
+    byId("reset-button").addEventListener("click", () => {
+      if (!completed.size || !window.confirm("読んだ記録をすべて未読に戻しますか？")) return;
+      update(new Set(), "すべて未読に戻しました");
+      jump("summary-title");
     });
+    for (const id of ["next-button", "today-button"]) {
+      byId(id).addEventListener("click", () => jump(byId(id).dataset.target));
+    }
+    for (const id of ["review-button", "clear-button"]) {
+      byId(id).addEventListener("click", () => jump("list-title"));
+    }
 
-    refresh();
+    function applyFilter(name) {
+      filter = name;
+      const rows = render();
+      byId("status").textContent = rows.length + "件を表示";
+    }
+    for (const name of ["all", "unread", "done"]) {
+      byId("filter-" + name).addEventListener("click", () => applyFilter(name));
+    }
+    byId("section-filter").addEventListener("change", () => applyFilter(filter));
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        byId("return-link").classList.toggle("floating", entry.boundingClientRect.bottom < 0);
+      });
+      observer.observe(byId("feature"));
+    }
+    render();
   </script>
 </body>
 </html>
